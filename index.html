@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2f17">
+  <meta name="description" content="RICOTTA — Authentic Italian Pizzeria in Jodhpur. Wood-fired pizzas, artisanal pastas and a little Italian dolce vita.">
+  <title>RICOTTA — Authentic Italian Pizzeria, Jodhpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,500,20,1;9..144,600,20,1;9..144,700,20,1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #0a2f17;
+      --cream: #faf5e6;
+      --gold: #eebc4a;
+      --muted-gold: #b28a3c;
+      --mint: #e8f3ec;
+      --charcoal: #20231f;
+      --red: #9b382e;
+      --paper: #fffdf7;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+      --page: min(1320px, calc(100% - 96px));
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body { margin: 0; background: var(--cream); color: var(--charcoal); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body::after { content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.055em; }
+    .italic { font-style: italic; }
+    .button { display: inline-flex; min-height: 53px; align-items: center; justify-content: center; gap: 14px; padding: 0 23px; border: 1px solid transparent; border-radius: 100px; background: var(--gold); color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s ease, background .25s ease, color .25s ease; cursor: pointer; }
+    .button:hover { transform: scale(1.05); }
+    .button svg { width: 15px; height: 15px; }
+    .button--outline { color: var(--cream); background: transparent; border-color: rgba(250,245,230,.38); }
+    .button--outline:hover { background: var(--cream); color: var(--green); }
+    .button--green { background: var(--green); color: var(--cream); }
+    .section-pad { padding: 120px 0; }
+    .site-header { position: sticky; top: 0; z-index: 30; color: var(--cream); background: var(--green); }
+    .nav { width: var(--page); height: 92px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(250,245,230,.2); }
+    .nav-brand { display: flex; align-items: center; gap: 11px; }
+    .nav-brand img { width: 55px; height: 55px; object-fit: cover; border-radius: 50%; background: white; }
+    .nav-brand span { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; letter-spacing: .17em; }
+    .nav-brand small { margin-top: 4px; font-size: 8px; font-weight: 500; letter-spacing: .1em; opacity: .72; }
+    .nav-links { display: flex; align-items: center; gap: 29px; }
+    .nav-links a:not(.button) { font-size: 10px; font-weight: 600; letter-spacing: .1em; transition: color .2s ease; }
+    .nav-links a:not(.button):hover { color: var(--gold); }
+    .nav-links a[aria-current="page"] { color: var(--gold); }
+    .nav .button { min-height: 42px; padding-inline: 18px; font-size: 9px; }
+    .nav-cart { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-cart-count { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 50px; background: var(--gold); color: var(--green); font-size: 9px; font-weight: 700; }
+    .menu-toggle { display: none; background: none; color: white; border: 0; font-size: 24px; cursor: pointer; }
+    main { min-height: calc(100svh - 92px); }
+    .site-view { display: none; min-height: calc(100svh - 92px); }
+    .site-view.is-active { display: block; animation: page-in .38s ease both; }
+    @keyframes page-in { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { position: relative; min-height: 780px; height: min(910px, 100svh); display: flex; align-items: center; overflow: hidden; background: var(--green); color: var(--cream); }
+    .hero-photo { position: absolute; inset: 0 0 0 42%; background: linear-gradient(90deg, var(--green) 0%, rgba(10,47,23,.85) 13%, rgba(10,47,23,.08) 57%, rgba(10,47,23,.04) 100%), linear-gradient(0deg, rgba(10,47,23,.35), transparent 34%), url("assets/images/download%20(1).jpg") center 52% / cover no-repeat; }
+    .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,47,23,.15), transparent 65%); }
+    .hero-content { position: relative; z-index: 1; width: var(--page); margin: 100px auto 0; }
+    .hero-copy { max-width: 640px; }
+    .hero .eyebrow { color: var(--gold); margin-bottom: 26px; }
+    .hero h1 { margin: 0; font: 400 clamp(58px, 8.3vw, 116px)/.93 var(--serif); letter-spacing: -.075em; }
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy > p { max-width: 400px; margin: 25px 0 32px; color: rgba(250,245,230,.78); font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-meta { position: absolute; right: max(48px, calc((100% - 1320px)/2)); bottom: 42px; display: flex; gap: 36px; z-index: 2; }
+    .hero-meta div { display: grid; gap: 7px; }
+    .hero-meta small { color: rgba(250,245,230,.6); text-transform: uppercase; letter-spacing: .16em; font-size: 8px; }
+    .hero-meta strong { font-family: var(--serif); font-size: 15px; font-weight: 400; }
+    .hero-index { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); color: rgba(250,245,230,.58); font-size: 9px; letter-spacing: .18em; }
+    .intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--cream); color: var(--green); transition: opacity 1s ease, visibility 1s ease; overflow: hidden; }
+    .intro.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(250,245,230,.1), rgba(10,47,23,.09)); }
+    .intro-inner { position: relative; z-index: 2; text-align: center; padding: 30px; animation: intro-rise 1.3s 1s both; }
+    .intro-logo { width: 178px; height: 178px; object-fit: cover; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 15px 50px rgba(10,47,23,.14); }
+    .intro-name { margin: 0; font: 500 clamp(43px, 7vw, 78px)/.95 var(--serif); letter-spacing: .1em; }
+    .intro-tagline { margin: 14px 0 29px; font-family: var(--serif); font-style: italic; font-size: 18px; }
+    .intro-enter { background: var(--green); color: var(--cream); }
+    .skip-intro { position: absolute; top: 28px; right: 34px; padding: 10px; background: none; border: 0; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .16em; cursor: pointer; }
+    .leaf { position: absolute; z-index: 1; width: clamp(150px, 28vw, 390px); height: clamp(230px, 42vw, 580px); opacity: .95; transform-origin: 50% 100%; transition: transform 1.4s cubic-bezier(.2,.8,.2,1), opacity 1.1s ease; }
+    .leaf svg { width: 100%; height: 100%; filter: drop-shadow(0 18px 22px rgba(10,47,23,.15)); }
+    .leaf--left { left: -4%; top: -9%; transform: rotate(-24deg); animation: leaf-open-left 1.8s .1s cubic-bezier(.2,.8,.2,1) both; }
+    .leaf--right { right: -5%; bottom: -16%; transform: rotate(154deg); animation: leaf-open-right 1.8s .1s cubic-bezier(.2,.8,.2,1) both; }
+    .intro.is-open .leaf--left { transform: translate(-85%, -22%) rotate(-58deg); opacity: .12; }
+    .intro.is-open .leaf--right { transform: translate(82%, 25%) rotate(194deg); opacity: .12; }
+    .botanical { position: absolute; z-index: 1; width: clamp(150px, 20vw, 270px); opacity: .86; pointer-events: none; filter: drop-shadow(0 12px 20px rgba(10,47,23,.12)); }
+    .botanical svg { width: 100%; height: auto; overflow: visible; }
+    .botanical--top-right { top: -8%; right: 10%; transform: rotate(13deg); animation: sprig-sway 5s ease-in-out infinite alternate; }
+    .botanical--bottom-left { bottom: -17%; left: 12%; transform: rotate(164deg); animation: sprig-sway 6s ease-in-out infinite alternate-reverse; }
+    .flower { position: absolute; z-index: 1; width: clamp(48px, 7vw, 86px); opacity: .8; pointer-events: none; filter: drop-shadow(0 7px 12px rgba(10,47,23,.12)); animation: flower-drift 4.5s ease-in-out infinite alternate; }
+    .flower svg { display: block; width: 100%; }
+    .flower--upper-left { top: 17%; left: 27%; }
+    .flower--lower-right { right: 23%; bottom: 12%; animation-delay: -2s; }
+    .flower--lower-left { bottom: 19%; left: 8%; width: clamp(38px, 5vw, 64px); animation-delay: -1s; }
+    @keyframes intro-rise { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes leaf-open-left { from { transform: translate(74%, 8%) rotate(8deg); } to { transform: translate(0, 0) rotate(-24deg); } }
+    @keyframes leaf-open-right { from { transform: translate(-74%, -8%) rotate(178deg); } to { transform: translate(0, 0) rotate(154deg); } }
+    @keyframes sprig-sway { from { translate: 0 0; } to { translate: 0 9px; } }
+    @keyframes flower-drift { from { translate: 0 0; rotate: -4deg; } to { translate: 0 -7px; rotate: 4deg; } }
+    .marquee { overflow: hidden; background: var(--gold); color: var(--green); padding: 15px 0; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 35s linear infinite; }
+    .marquee span { display: flex; align-items: center; gap: 28px; padding-right: 28px; font: 500 14px var(--serif); }
+    .marquee b { font: 400 12px var(--sans); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 45px; }
+    .section-head .eyebrow { color: var(--muted-gold); }
+    .section-head h2 { margin: 15px 0 0; font: 400 clamp(40px, 5vw, 68px)/1 var(--serif); letter-spacing: -.065em; }
+    .section-head h2 em { color: var(--muted-gold); }
+    .section-head > p { max-width: 330px; margin: 0 0 4px; color: #77746a; font-size: 12px; line-height: 1.8; }
+    .menu-section { background: var(--cream); }
+    .menu-head { align-items: center; }
+    .menu-controls { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 13px; scrollbar-width: thin; scrollbar-color: var(--muted-gold) transparent; }
+    .category-tab { flex: 0 0 auto; padding: 12px 17px; border: 1px solid rgba(32,35,31,.18); border-radius: 100px; background: transparent; color: #5e6057; font-size: 10px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .category-tab:hover, .category-tab[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--cream); }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 17px; margin-top: 27px; }
+    .dish-card { overflow: hidden; border: 1px solid rgba(32,35,31,.09); border-radius: 23px; background: var(--paper); transition: transform .3s ease, box-shadow .3s ease; }
+    .dish-card:hover { transform: translateY(-5px); box-shadow: 0 16px 38px rgba(32,35,31,.09); }
+    .dish-image { position: relative; height: 185px; overflow: hidden; background: #e7deca; }
+    .dish-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease; }
+    .dish-card:hover .dish-image img { transform: scale(1.05); }
+    .illustrative-label { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; border-radius: 30px; background: rgba(250,245,230,.88); color: var(--green); font-size: 8px; letter-spacing: .06em; }
+    .dish-info { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 17px 17px 19px; }
+    .dish-info h3 { margin: 0; font: 500 19px/1.15 var(--serif); letter-spacing: -.025em; }
+    .dish-info p { margin: 7px 0 0; color: #8b887c; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .dish-price { flex: 0 0 auto; color: var(--green); font: 600 15px var(--serif); }
+    .dish-card-footer { display: flex; justify-content: flex-end; padding: 0 17px 17px; }
+    .add-to-cart { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid rgba(10,47,23,.2); border-radius: 30px; background: transparent; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+    .add-to-cart:hover { border-color: var(--green); background: var(--green); color: var(--cream); }
+    .menu-note { margin: 27px 0 0; color: #77746a; font-size: 11px; }
+    .menu-note strong { color: var(--green); }
+    .story { position: relative; overflow: hidden; background: var(--green); color: var(--cream); }
+    .story::before { content: "RICOTTA"; position: absolute; right: -10px; bottom: -97px; color: rgba(250,245,230,.035); font: 700 clamp(120px, 24vw, 340px)/1 var(--serif); letter-spacing: -.08em; }
+    .story-grid { position: relative; display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 100px; }
+    .story-copy .eyebrow { color: var(--gold); }
+    .story-copy h2 { max-width: 620px; margin: 22px 0 24px; font: 400 clamp(48px, 6vw, 81px)/.98 var(--serif); letter-spacing: -.065em; }
+    .story-copy h2 em { color: var(--gold); }
+    .story-copy p { max-width: 470px; color: rgba(250,245,230,.74); font-size: 13px; line-height: 2; }
+    .story-copy p.dropcap::first-letter { float: left; margin: 2px 10px 0 0; color: var(--gold); font: 400 61px/.8 var(--serif); }
+    .story-seal { display: flex; gap: 30px; margin-top: 33px; padding-top: 23px; border-top: 1px solid rgba(250,245,230,.23); }
+    .story-seal div { display: grid; gap: 5px; }
+    .story-seal strong { font: 400 20px var(--serif); color: var(--gold); }
+    .story-seal span { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: rgba(250,245,230,.65); }
+    .polaroid { position: relative; max-width: 450px; padding: 13px 13px 57px; background: #fffdf7; transform: rotate(3deg); box-shadow: 0 25px 70px rgba(0,0,0,.26); }
+    .polaroid img { width: 100%; height: 445px; object-fit: cover; }
+    .polaroid figcaption { position: absolute; right: 0; bottom: 0; left: 0; height: 57px; display: grid; place-items: center; color: var(--green); font: italic 17px var(--serif); }
+    .moments { background: #f1ecdc; }
+    .moment-grid { display: grid; grid-template-columns: 1.25fr .85fr .85fr; grid-template-rows: 245px 245px; gap: 15px; }
+    .moment { position: relative; overflow: hidden; border-radius: 25px; background: #d7cebb; }
+    .moment:first-child { grid-row: span 2; }
+    .moment:last-child { grid-column: span 2; }
+    .moment img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+    .moment:hover img { transform: scale(1.04); }
+    .moment::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.64)); }
+    .moment-label { position: absolute; z-index: 1; left: 21px; bottom: 18px; color: white; }
+    .moment-label small { display: block; margin-bottom: 5px; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
+    .moment-label strong { font: 400 25px var(--serif); }
+    .experience { padding: 104px 0; background: var(--mint); }
+    .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .experience-card { overflow: hidden; border-radius: 28px; background: #fffdf7; }
+    .experience-card img { width: 100%; height: 270px; object-fit: cover; }
+    .experience-copy { padding: 22px 22px 25px; }
+    .experience-copy span { color: var(--muted-gold); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .experience-copy h3 { margin: 8px 0; font: 400 27px var(--serif); }
+    .experience-copy p { margin: 0; color: #77746a; font-size: 11px; line-height: 1.7; }
+    .reservation { background: var(--cream); }
+    .reservation-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: start; }
+    .reservation-copy .eyebrow { color: var(--muted-gold); }
+    .reservation-copy h2 { margin: 20px 0; font: 400 clamp(48px, 5.5vw, 73px)/.97 var(--serif); letter-spacing: -.065em; }
+    .reservation-copy h2 em { color: var(--muted-gold); }
+    .reservation-copy p { max-width: 350px; color: #77746a; font-size: 12px; line-height: 1.9; }
+    .reservation-phone { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--green); font-weight: 700; font-size: 13px; }
+    .reservation-phone svg { width: 16px; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; padding: 30px; border: 1px solid rgba(32,35,31,.1); border-radius: 30px; background: var(--paper); box-shadow: 0 20px 55px rgba(32,35,31,.055); }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field--wide { grid-column: 1 / -1; }
+    .field label { color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 47px; padding: 12px 13px; border: 1px solid rgba(32,35,31,.14); border-radius: 11px; outline: none; background: #fffefa; color: var(--charcoal); font-size: 12px; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--muted-gold); box-shadow: 0 0 0 3px rgba(178,138,60,.13); }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .booking-form .button { grid-column: 1 / -1; justify-self: start; }
+    .form-note { grid-column: 1 / -1; margin: -4px 0 0; color: #77746a; font-size: 10px; line-height: 1.7; }
+    .form-status { grid-column: 1 / -1; display: none; margin: 0; padding: 13px; border-radius: 10px; background: var(--mint); color: var(--green); font-size: 12px; line-height: 1.6; }
+    .form-status.is-visible { display: block; }
+    .qr-section { padding: 100px 0; background: var(--green); }
+    .qr-card { position: relative; display: grid; grid-template-columns: 1fr 255px; gap: 60px; align-items: center; padding: 57px 64px; overflow: hidden; border-radius: 38px; background: var(--paper); }
+    .qr-card::after { content: "MENU"; position: absolute; right: 240px; bottom: -52px; color: rgba(10,47,23,.035); font: 700 180px var(--serif); letter-spacing: -.09em; pointer-events: none; }
+    .qr-copy { position: relative; z-index: 1; }
+    .qr-copy .eyebrow { color: var(--muted-gold); }
+    .qr-copy h2 { margin: 17px 0 12px; font: 400 clamp(40px, 5vw, 62px)/1 var(--serif); letter-spacing: -.06em; }
+    .qr-copy p { max-width: 430px; color: #77746a; font-size: 12px; line-height: 1.8; }
+    .qr-frame { position: relative; z-index: 1; display: grid; place-items: center; min-height: 221px; padding: 20px; border: 1px dashed rgba(10,47,23,.3); border-radius: 26px; background: var(--cream); text-align: center; }
+    .qr-frame span { display: block; color: var(--green); font-size: 9px; line-height: 1.8; letter-spacing: .13em; text-transform: uppercase; }
+    .qr-frame strong { display: block; margin-top: 8px; color: var(--muted-gold); font: 400 19px var(--serif); }
+    .qr-frame .button { min-height: 42px; margin-top: 18px; padding-inline: 17px; font-size: 8px; }
+    .contact { padding: 105px 0; background: #efe9d8; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+    .contact-copy .eyebrow { color: var(--muted-gold); }
+    .contact-copy h2 { margin: 18px 0 28px; font: 400 clamp(48px, 6vw, 76px)/.98 var(--serif); letter-spacing: -.065em; }
+    .contact-copy h2 em { color: var(--muted-gold); }
+    .contact-items { display: grid; gap: 21px; }
+    .contact-item { display: grid; grid-template-columns: 37px 1fr; gap: 14px; align-items: start; }
+    .contact-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: var(--gold); }
+    .contact-icon svg { width: 15px; height: 15px; }
+    .contact-item small { display: block; margin: 2px 0 6px; color: #888477; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .contact-item p, .contact-item a { margin: 0; color: var(--charcoal); font: 400 16px/1.5 var(--serif); }
+    .map-card { position: relative; min-height: 430px; overflow: hidden; border: 9px solid var(--paper); border-radius: 32px; background: linear-gradient(135deg, #d6dac7, #efe6cb); box-shadow: 0 20px 55px rgba(32,35,31,.1); }
+    .map-card::before, .map-card::after { content: ""; position: absolute; background: rgba(255,255,255,.62); transform: rotate(-23deg); }
+    .map-card::before { width: 145%; height: 20px; top: 43%; left: -20%; box-shadow: 0 58px 0 rgba(255,255,255,.42), 0 -75px 0 rgba(255,255,255,.35); }
+    .map-card::after { width: 16px; height: 150%; top: -20%; left: 52%; transform: rotate(30deg); box-shadow: 80px 0 0 rgba(255,255,255,.36); }
+    .map-dot { position: absolute; z-index: 1; left: 49%; top: 42%; display: grid; place-items: center; width: 50px; height: 50px; border: 8px solid rgba(10,47,23,.15); border-radius: 50%; background: var(--red); box-shadow: 0 4px 18px rgba(0,0,0,.2); }
+    .map-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: white; }
+    .map-label { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 19px; padding: 18px; border-radius: 18px; background: rgba(255,253,247,.94); }
+    .map-label small { color: var(--muted-gold); font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .map-label strong { display: block; margin: 6px 0 12px; color: var(--green); font: 400 19px var(--serif); }
+    .map-label .button { min-height: 39px; font-size: 8px; }
+    footer { padding: 37px 0; background: var(--green); color: var(--cream); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-brand { font: 500 22px var(--serif); letter-spacing: .12em; }
+    .footer-brand small { display: block; margin-top: 5px; color: rgba(250,245,230,.65); font: italic 12px var(--serif); letter-spacing: 0; }
+    .footer-links { display: flex; gap: 20px; color: rgba(250,245,230,.72); font-size: 9px; }
+    .footer-copy { color: rgba(250,245,230,.5); font-size: 9px; }
+    .cart-fab { position: fixed; z-index: 25; right: 24px; bottom: 24px; display: none; align-items: center; gap: 11px; min-height: 55px; padding: 0 20px; border: 0; border-radius: 40px; background: var(--gold); color: var(--green); box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+    .cart-fab svg { width: 18px; height: 18px; }
+    body[data-active-view="menu"] .cart-fab { display: inline-flex; }
+    .cart-overlay { position: fixed; inset: 0; z-index: 60; visibility: hidden; opacity: 0; background: rgba(9,24,13,.52); transition: opacity .25s, visibility .25s; }
+    .cart-overlay.is-open { visibility: visible; opacity: 1; }
+    .cart-panel { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(440px, 100%); padding: 25px; transform: translateX(102%); visibility: hidden; background: var(--paper); box-shadow: -20px 0 55px rgba(0,0,0,.16); transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s linear .32s; }
+    .cart-panel.is-open { transform: translateX(0); visibility: visible; transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+    body.cart-open { overflow: hidden; }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid rgba(32,35,31,.12); }
+    .cart-head h2 { margin: 0; color: var(--green); font: 400 31px var(--serif); }
+    .cart-close { width: 38px; height: 38px; border: 1px solid rgba(32,35,31,.15); border-radius: 50%; background: none; color: var(--green); font-size: 22px; cursor: pointer; }
+    .cart-items { flex: 1; overflow: auto; padding: 15px 0; }
+    .cart-empty { padding: 50px 12px; color: #77746a; text-align: center; font: italic 19px var(--serif); }
+    .cart-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 15px 0; border-bottom: 1px solid rgba(32,35,31,.1); }
+    .cart-row h3 { margin: 0 0 5px; color: var(--green); font: 500 17px var(--serif); }
+    .cart-row p { margin: 0; color: #77746a; font-size: 10px; }
+    .cart-row-total { color: var(--green); font: 600 15px var(--serif); }
+    .cart-quantity { display: inline-flex; align-items: center; gap: 10px; margin-top: 9px; }
+    .cart-quantity button { width: 26px; height: 26px; border: 1px solid rgba(10,47,23,.22); border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; }
+    .cart-quantity span { min-width: 12px; text-align: center; font-size: 11px; font-weight: 700; }
+    .cart-bottom { padding-top: 17px; border-top: 1px solid rgba(32,35,31,.12); }
+    .cart-subtotal { display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--green); font: 500 19px var(--serif); }
+    .cart-checkout { width: 100%; }
+    .cart-checkout[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+    .cart-disclaimer { margin: 12px 0 0; color: #77746a; font-size: 10px; line-height: 1.65; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 1050px) {
+      :root { --page: min(100% - 56px, 900px); }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.button) { font-size: 9px; }
+      .hero-photo { left: 33%; }
+      .hero-meta { right: 28px; }
+      .menu-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .story-grid { gap: 60px; }
+      .reservation-grid { gap: 50px; }
+    }
+    @media (max-width: 760px) {
+      :root { --page: calc(100% - 36px); }
+      html { scroll-padding-top: 72px; }
+      .section-pad { padding: 79px 0; }
+      main, .site-view { min-height: calc(100svh - 72px); }
+      .nav { height: 72px; }
+      .nav-brand img { width: 43px; height: 43px; }
+      .nav-brand span { font-size: 11px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 71px; left: 0; right: 0; display: none; padding: 18px; background: var(--green); border-top: 1px solid rgba(250,245,230,.16); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.is-open { display: flex; }
+      .nav-links a:not(.button) { padding: 14px 5px; font-size: 11px; border-bottom: 1px solid rgba(250,245,230,.1); }
+      .nav-links .button { margin-top: 13px; }
+      .hero { min-height: 740px; height: 100svh; max-height: 850px; align-items: end; }
+      .hero-photo { inset: 0; background-image: linear-gradient(0deg, var(--green) 4%, rgba(10,47,23,.86) 26%, rgba(10,47,23,.12) 76%), url("assets/images/download%20(1).jpg"); background-position: center, 53% 35%; }
+      .hero-content { margin: 0 auto 118px; }
+      .hero-copy { max-width: 540px; }
+      .hero h1 { font-size: clamp(58px, 15vw, 88px); }
+      .hero-copy > p { max-width: 370px; margin: 19px 0 23px; font-size: 12px; }
+      .hero-meta { left: 18px; right: 18px; bottom: 22px; justify-content: space-between; gap: 10px; }
+      .hero-meta strong { font-size: 13px; }
+      .hero-index { display: none; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 28px; }
+      .section-head h2 { font-size: 48px; }
+      .section-head > p { max-width: 450px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 17px; }
+      .dish-image { height: clamp(125px, 34vw, 190px); }
+      .dish-info { padding: 13px 12px 15px; }
+      .dish-card-footer { padding: 0 12px 13px; }
+      .dish-info h3 { font-size: 17px; }
+      .dish-price { font-size: 13px; }
+      .category-tab { padding: 10px 13px; }
+      .story-grid { grid-template-columns: 1fr; gap: 38px; }
+      .story-copy h2 { max-width: 520px; font-size: 58px; }
+      .polaroid { width: 82%; max-width: 390px; margin: 0 auto 8px; }
+      .polaroid img { height: 360px; }
+      .moment-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 175px 175px; gap: 10px; }
+      .moment:first-child { grid-column: span 2; grid-row: auto; }
+      .moment:last-child { grid-column: span 2; }
+      .moment-label { left: 14px; bottom: 13px; }
+      .moment-label strong { font-size: 21px; }
+      .experience { padding: 78px 0; }
+      .experience-grid { grid-template-columns: 1fr; gap: 13px; }
+      .experience-card { display: grid; grid-template-columns: 42% 1fr; }
+      .experience-card img { height: 100%; min-height: 180px; }
+      .experience-copy { align-self: center; padding: 18px 15px; }
+      .experience-copy h3 { font-size: 22px; }
+      .reservation-grid { grid-template-columns: 1fr; gap: 33px; }
+      .reservation-copy h2 { font-size: 59px; }
+      .booking-form { padding: 21px 17px; gap: 13px; border-radius: 22px; }
+      .field input, .field select { min-height: 44px; }
+      .qr-section { padding: 65px 0; }
+      .qr-card { grid-template-columns: 1fr; gap: 25px; padding: 31px 24px; border-radius: 28px; }
+      .qr-frame { min-height: 170px; }
+      .contact { padding: 78px 0; }
+      .contact-grid { grid-template-columns: 1fr; gap: 33px; }
+      .map-card { min-height: 335px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+      .cart-fab { right: 13px; bottom: 13px; min-height: 49px; padding: 0 16px; }
+      .cart-panel { padding: 19px; }
+    }
+    @media (max-width: 390px) {
+      .hero-actions .button { min-height: 47px; padding: 0 15px; font-size: 8px; }
+      .hero-meta small { font-size: 7px; }
+      .hero-meta strong { font-size: 12px; }
+      .booking-form { grid-template-columns: 1fr; }
+      .field--wide, .booking-form .button, .form-note, .form-status { grid-column: 1; }
+      .experience-card { grid-template-columns: 1fr; }
+      .experience-card img { height: 205px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="Welcome to Ricotta">
+    <div class="leaf leaf--left" aria-hidden="true">
+      <svg viewBox="0 0 360 560" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M37 535C113 421 180 282 304 38" stroke="#234b2d" stroke-width="5"/><path d="M84 453C43 390 38 344 52 306C101 339 122 384 84 453Z" fill="#32653d"/><path d="M128 376C112 308 126 262 156 232C188 286 183 337 128 376Z" fill="#547d4b"/><path d="M172 291C172 222 196 180 232 158C251 218 233 268 172 291Z" fill="#285a35"/><path d="M213 205C226 144 257 111 296 98C301 154 275 193 213 205Z" fill="#416e42"/><path d="M93 442L68 339M137 362L148 266M182 276L219 187" stroke="#91a676" stroke-width="2" opacity=".6"/></svg>
+    </div>
+    <div class="leaf leaf--right" aria-hidden="true">
+      <svg viewBox="0 0 360 560" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M37 535C113 421 180 282 304 38" stroke="#234b2d" stroke-width="5"/><path d="M84 453C43 390 38 344 52 306C101 339 122 384 84 453Z" fill="#32653d"/><path d="M128 376C112 308 126 262 156 232C188 286 183 337 128 376Z" fill="#547d4b"/><path d="M172 291C172 222 196 180 232 158C251 218 233 268 172 291Z" fill="#285a35"/><path d="M213 205C226 144 257 111 296 98C301 154 275 193 213 205Z" fill="#416e42"/><path d="M93 442L68 339M137 362L148 266M182 276L219 187" stroke="#91a676" stroke-width="2" opacity=".6"/></svg>
+    </div>
+    <div class="botanical botanical--top-right" aria-hidden="true">
+      <svg viewBox="0 0 220 300" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 287C78 221 135 137 204 16" stroke="#234b2d" stroke-width="3"/><path d="M43 254C12 229 4 200 11 174C41 187 56 216 43 254Z" fill="#547d4b"/><path d="M66 226C54 189 63 161 82 143C99 173 94 204 66 226Z" fill="#32653d"/><path d="M89 190C75 157 81 130 99 110C118 139 115 168 89 190Z" fill="#6c8b58"/><path d="M111 158C105 121 116 96 138 80C150 111 140 139 111 158Z" fill="#32653d"/><path d="M133 120C135 87 152 65 176 54C181 84 164 108 133 120Z" fill="#547d4b"/><path d="M43 254L24 190M66 226L73 160M89 190L111 124M111 158L148 91" stroke="#a9b98a" stroke-width="1.5" opacity=".7"/></svg>
+    </div>
+    <div class="botanical botanical--bottom-left" aria-hidden="true">
+      <svg viewBox="0 0 220 300" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 287C78 221 135 137 204 16" stroke="#234b2d" stroke-width="3"/><path d="M43 254C12 229 4 200 11 174C41 187 56 216 43 254Z" fill="#547d4b"/><path d="M66 226C54 189 63 161 82 143C99 173 94 204 66 226Z" fill="#32653d"/><path d="M89 190C75 157 81 130 99 110C118 139 115 168 89 190Z" fill="#6c8b58"/><path d="M111 158C105 121 116 96 138 80C150 111 140 139 111 158Z" fill="#32653d"/><path d="M133 120C135 87 152 65 176 54C181 84 164 108 133 120Z" fill="#547d4b"/><path d="M43 254L24 190M66 226L73 160M89 190L111 124M111 158L148 91" stroke="#a9b98a" stroke-width="1.5" opacity=".7"/></svg>
+    </div>
+    <div class="flower flower--upper-left" aria-hidden="true">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g fill="#fffdf7" stroke="#d8c99e" stroke-width="1.2"><ellipse cx="40" cy="22" rx="8" ry="15"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(72 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(144 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(216 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="6" fill="#eebc4a"/></svg>
+    </div>
+    <div class="flower flower--lower-right" aria-hidden="true">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g fill="#fffdf7" stroke="#d8c99e" stroke-width="1.2"><ellipse cx="40" cy="22" rx="8" ry="15"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(72 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(144 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(216 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="6" fill="#eebc4a"/></svg>
+    </div>
+    <div class="flower flower--lower-left" aria-hidden="true">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g fill="#e8c7a6" stroke="#d8b28f" stroke-width="1.2"><ellipse cx="40" cy="22" rx="8" ry="15"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(72 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(144 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(216 40 40)"/><ellipse cx="40" cy="22" rx="8" ry="15" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="6" fill="#eebc4a"/></svg>
+    </div>
+    <div class="intro-inner">
+      <img class="intro-logo" src="assets/logo/image%20logo.jpg" alt="Ricotta original logo">
+      <h1 class="intro-name">RICOTTA</h1>
+      <p class="intro-tagline">Authentic Italian Pizzeria</p>
+      <button class="button intro-enter" id="enter-site">Welcome to Ricotta <span aria-hidden="true">→</span></button>
+    </div>
+    <button class="skip-intro" id="skip-intro">SKIP INTRO</button>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-brand" href="#home" aria-label="Ricotta home">
+        <img src="assets/logo/image%20logo.jpg" alt="">
+        <span>RICOTTA<small>AUTHENTIC ITALIAN PIZZERIA</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#qr-menu">QR Menu</a><a href="#reservations">Reservations</a><a href="#contact">Contact</a>
+        <a class="nav-cart" href="#menu" aria-label="Open menu and shopping cart">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a>
+        <a class="button" href="#reservations">Reserve a table <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="site-view is-active" data-page-view="home">
+    <section class="hero" id="home">
+      <div class="hero-photo" role="img" aria-label="A Ricotta Margherita pizza with basil"></div>
+      <div class="hero-content">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Jodhpur, Rajasthan · A little Italian feeling</span>
+          <h1>A taste of<br>authentic <em>Italy.</em></h1>
+          <p>Wood-fired Neapolitan &amp; thin crust pizzas, with artisanal, handcrafted &amp; gluten free pastas — and a little Italian dolce vita in Jodhpur.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Explore our menu <span aria-hidden="true">↓</span></a>
+            <a class="button button--outline" href="#reservations">Reserve a table <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-index">01 — BUON APPETITO</div>
+      <div class="hero-meta">
+        <div><small>Find us</small><strong>Shastri Nagar, Jodhpur</strong></div>
+        <div><small>Open daily</small><strong>12:30 PM — 10:30 PM</strong></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Wood fired Neapolitan and thin crust pizzas, artisanal handcrafted and gluten free pastas">
+      <div class="marquee-track" aria-hidden="true">
+        <span>WOOD-FIRED NEAPOLITAN <b>✳</b> THIN CRUST PIZZAS <b>✳</b> ARTISANAL PASTAS <b>✳</b> A LITTLE ITALIAN DOLCE VITA <b>✳</b> JODHPUR, INDIA <b>✳</b></span>
+        <span>WOOD-FIRED NEAPOLITAN <b>✳</b> THIN CRUST PIZZAS <b>✳</b> ARTISANAL PASTAS <b>✳</b> A LITTLE ITALIAN DOLCE VITA <b>✳</b> JODHPUR, INDIA <b>✳</b></span>
+      </div>
+    </div>
+    </div>
+
+    <div class="site-view" data-page-view="menu">
+    <section class="menu-section section-pad" id="menu">
+      <div class="wrap">
+        <div class="section-head menu-head reveal">
+          <div><span class="eyebrow">Made to be savoured</span><h2>The <em>menu.</em></h2></div>
+          <p>From the first slice to the last spoonful, discover a little something for every appetite.</p>
+        </div>
+        <div class="menu-controls" role="group" aria-label="Filter menu by category" id="menu-controls"></div>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <p class="menu-note"><strong>A note from our kitchen:</strong> Menu photographs are illustrative. Please ask our team about ingredients, dietary requirements and today's availability.</p>
+      </div>
+    </section>
+    </div>
+
+    <div class="site-view" data-page-view="story">
+    <section class="story section-pad" id="story">
+      <div class="wrap story-grid">
+        <div class="story-copy reveal">
+          <span class="eyebrow">A table, a feeling, a flavour</span>
+          <h2>The art of<br>authentic <em>Italian</em><br>food.</h2>
+          <p class="dropcap">There is a certain joy in a table shared well: a just-baked pizza, the warmth of good company, and nowhere else you need to be. At Ricotta, we bring that Italian-inspired spirit to Jodhpur through thoughtfully made food and a welcoming place to gather.</p>
+          <p>Come for a quick bite, linger over a long lunch, or make an evening of it. However you find your way to our table, there is always room for one more.</p>
+          <div class="story-seal"><div><strong>Fatto con cura</strong><span>Made with care</span></div><div><strong>Buon appetito</strong><span>Enjoy every bite</span></div></div>
+        </div>
+        <figure class="polaroid reveal">
+          <img src="assets/images/download.jpg" alt="The warmly lit outdoor dining area at Ricotta, Jodhpur">
+          <figcaption>A little Italian feeling, in Jodhpur</figcaption>
+        </figure>
+      </div>
+    </section>
+    </div>
+
+    <div class="site-view" data-page-view="gallery">
+    <section class="moments section-pad" id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">A seat at our table</span><h2>Little <em>moments.</em></h2></div>
+          <p>Take a peek around. We’ll save you a seat.</p>
+        </div>
+        <div class="moment-grid">
+          <figure class="moment reveal"><img src="assets/restrarnt/download%20(3).jpg" alt="Ricotta pizzeria entrance illuminated in the evening"><figcaption class="moment-label"><small>Come on in</small><strong>The Ricotta welcome</strong></figcaption></figure>
+          <figure class="moment reveal"><img src="assets/restrarnt/images%20(1).jpg" alt="Outdoor patio tables at Ricotta"><figcaption class="moment-label"><small>Open air</small><strong>Patio evenings</strong></figcaption></figure>
+          <figure class="moment reveal"><img src="assets/restrarnt/images%20(2).jpg" alt="Outdoor seating among greenery at Ricotta"><figcaption class="moment-label"><small>Take it slow</small><strong>Room to linger</strong></figcaption></figure>
+          <figure class="moment reveal"><img src="assets/images/download%20(1).jpg" alt="Ricotta pizza with tomato, mozzarella and basil"><figcaption class="moment-label"><small>From the menu</small><strong>A slice of the good life</strong></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Find your favourite corner</span><h2>Make yourself <em>at home.</em></h2></div>
+          <p>Choose your kind of table, settle in, and let the evening unfold.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card reveal"><img src="assets/images/download%20(3).jpg" alt="Warmly lit restaurant dining space"><div class="experience-copy"><span>01 / Indoors</span><h3>Cosy corners</h3><p>A welcoming spot to settle in for a meal together.</p></div></article>
+          <article class="experience-card reveal"><img src="assets/restrarnt/images%20(1).jpg" alt="Outdoor patio seating at the restaurant"><div class="experience-copy"><span>02 / Outdoors</span><h3>Open-air moments</h3><p>Enjoy your meal outdoors and take the evening at your own pace.</p></div></article>
+          <article class="experience-card reveal"><img src="assets/images/download.jpg" alt="Evening dining beneath warm patio lights"><div class="experience-copy"><span>03 / Evening</span><h3>Under the lights</h3><p>A change of scene for dinner, good food, and conversation.</p></div></article>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="site-view" data-page-view="reservations">
+    <section class="reservation section-pad" id="reservations">
+      <div class="wrap reservation-grid">
+        <div class="reservation-copy reveal">
+          <span class="eyebrow">We’ll set a place for you</span>
+          <h2>Come on<br>over. <em>Stay awhile.</em></h2>
+          <p>Share a few details to prepare your reservation request. Online requests are not connected to a booking system, so your table is not confirmed until the restaurant replies.</p>
+          <a class="reservation-phone" href="tel:+919352197529"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C9 20 4 15 3 6a2 2 0 0 1 2-2Z"/></svg>+91 93521 97529</a>
+        </div>
+        <form class="booking-form reveal" id="booking-form">
+          <div class="field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Name"></div>
+          <div class="field"><label for="guest-phone">Phone number</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ]{8,18}" placeholder="+91"></div>
+          <div class="field"><label for="visit-date">Date</label><input id="visit-date" name="date" type="date" required></div>
+          <div class="field"><label for="visit-time">Time</label><select id="visit-time" name="time" required><option value="">Choose a time</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option><option>10:00 PM</option></select></div>
+          <div class="field"><label for="guest-count">Guests</label><select id="guest-count" name="guests" required><option value="">Number of guests</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7+ guests</option></select></div>
+          <div class="field"><label for="guest-request">Special request <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label><input id="guest-request" name="request" placeholder="Anything we should know?"></div>
+          <button type="submit" class="button button--green">Prepare my request <span aria-hidden="true">→</span></button>
+          <p class="form-note">Submitting this form does not confirm or send a booking. Please call the restaurant to confirm your table.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    </div>
+
+    <div class="site-view" data-page-view="qr-menu">
+    <section class="qr-section" id="qr-menu">
+      <div class="wrap">
+        <div class="qr-card reveal">
+          <div class="qr-copy"><span class="eyebrow">Good things, one scan away</span><h2>Scan. Explore. Enjoy.</h2><p>Our digital menu is right here on this page. A table QR code will be available once the final website address is live.</p><a class="button" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a></div>
+          <div class="qr-frame" aria-label="QR code placeholder; awaiting final website address"><div><span>Official menu QR<br>available after launch</span><strong>URL pending</strong><a class="button button--green" href="#menu">View menu now</a></div></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="site-view" data-page-view="contact">
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Your table is waiting</span><h2>Find your way<br>to <em>Ricotta.</em></h2>
+          <div class="contact-items">
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Come find us</small><p>Near Ganesh Lal HP Petrol Pump, Opp. Medical College, Sindhi Colony, Sector-E, Shastri Nagar, Jodhpur, Rajasthan 342003.</p></div></div>
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C9 20 4 15 3 6a2 2 0 0 1 2-2Z"/></svg></span><div><small>Give us a ring</small><a href="tel:+919352197529">+91 93521 97529</a></div></div>
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Opening hours</small><p>Daily, 12:30 PM – 10:30 PM</p></div></div>
+          </div>
+        </div>
+        <div class="map-card reveal" role="img" aria-label="Stylised map marker for Ricotta in Shastri Nagar, Jodhpur">
+          <div class="map-dot"></div>
+          <div class="map-label"><small>RICOTTA · JODHPUR</small><strong>Shastri Nagar, Sector-E</strong><a class="button button--green" href="https://www.google.com/maps/search/?api=1&amp;query=RICOTTA+Near+Ganesh+Lal+HP+Petrol+Pump+Opp+Medical+College+Sindhi+Colony+Sector-E+Shastri+Nagar+Jodhpur+Rajasthan+342003" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="#home" class="footer-brand">RICOTTA<small>Authentic Italian Pizzeria</small></a>
+      <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#qr-menu">QR menu</a><a href="#reservations">Reservations</a><a href="#contact">Contact</a></div>
+      <div class="footer-copy">Jodhpur, Rajasthan · Daily 12:30 PM – 10:30 PM</div>
+    </div>
+  </footer>
+
+  <button class="cart-fab" id="cart-trigger" type="button" aria-label="Open cart" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+    Cart <span id="cart-fab-count">0</span>
+  </button>
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
+    <div class="cart-head"><h2>Your cart</h2><button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cart-items" aria-live="polite"></div>
+    <div class="cart-bottom">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <a class="button button--green cart-checkout" id="cart-checkout" href="#" target="_blank" rel="noopener noreferrer">Send order request <span aria-hidden="true">↗</span></a>
+      <p class="cart-disclaimer">Your order opens as a WhatsApp message for you to review and send. This is a request, not a confirmed order; the restaurant will confirm availability. No payment is taken here.</p>
+    </div>
+  </aside>
+
+  <script>
+    const foodPhotos = {
+      pizza: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80",
+      pizza2: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80",
+      pasta: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80",
+      pasta2: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80",
+      toast: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+      sandwich: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80",
+      dessert: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+      coffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+    };
+    const menuItems = [
+      { name: "Otto Formaggi Pizza", price: 779, category: "Wood-Fired Pizzas", photo: "pizza2" },
+      { name: "Florentine Pizza", price: 559, category: "Wood-Fired Pizzas", photo: "pizza" },
+      { name: "Ricotta Special Pizza", price: 599, category: "Wood-Fired Pizzas", photo: "pizza2" },
+      { name: "Pesto Romana", price: 579, category: "Wood-Fired Pizzas", photo: "pizza" },
+      { name: "Creamy Pesto Pasta", price: 320, category: "Artisanal Pastas", photo: "pasta" },
+      { name: "Mac And Cheese Pasta", price: 290, category: "Artisanal Pastas", photo: "pasta2" },
+      { name: "Mornay White Sauce Pasta", price: 280, category: "Artisanal Pastas", photo: "pasta" },
+      { name: "Arrabbiata", price: 270, category: "Artisanal Pastas", photo: "pasta2" },
+      { name: "Aglio Olio Peperoncino", price: 270, category: "Artisanal Pastas", photo: "pasta" },
+      { name: "Avocado Toast", price: 369, category: "Sourdough Toasts", photo: "toast" },
+      { name: "Ricotta Toast", price: 319, category: "Sourdough Toasts", photo: "toast" },
+      { name: "Mushroom Toast", price: 319, category: "Sourdough Toasts", photo: "toast" },
+      { name: "Ricotta Sandwich", price: 449, category: "Sandwiches", photo: "sandwich" },
+      { name: "Caprese Sandwich", price: 449, category: "Sandwiches", photo: "sandwich" },
+      { name: "Chipotle Sandwich", price: 449, category: "Sandwiches", photo: "sandwich" },
+      { name: "Caprese Calzone", price: 369, category: "Calzones", photo: "pizza2" },
+      { name: "Veg Calzone", price: 349, category: "Calzones", photo: "pizza" },
+      { name: "Strawberry Panna Cotta", price: 260, category: "Desserts", photo: "dessert" },
+      { name: "Classic Tiramisu", price: 290, category: "Desserts", photo: "dessert" },
+      { name: "Vietnamese Iced Coffee", price: 220, category: "Beverages", photo: "coffee" }
+    ];
+    const categories = ["All", "Wood-Fired Pizzas", "Artisanal Pastas", "Sourdough Toasts", "Sandwiches", "Calzones", "Desserts", "Beverages"];
+    const controls = document.getElementById("menu-controls");
+    const menuGrid = document.getElementById("menu-grid");
+    const navLinks = document.getElementById("nav-links");
+    const menuToggle = document.getElementById("menu-toggle");
+    const cartItems = document.getElementById("cart-items");
+    const cartPanel = document.getElementById("cart-panel");
+    const cartOverlay = document.getElementById("cart-overlay");
+    const cart = new Map();
+    let activeCategory = "All";
+
+    function renderCart() {
+      const entries = Array.from(cart.values());
+      const itemCount = entries.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById("nav-cart-count").textContent = itemCount;
+      document.getElementById("cart-fab-count").textContent = itemCount;
+      document.getElementById("cart-subtotal").textContent = `₹${subtotal}`;
+      cartItems.innerHTML = entries.length ? entries.map(item =>
+        `<article class="cart-row"><div><h3>${item.name}</h3><p>₹${item.price} each</p><div class="cart-quantity"><button type="button" aria-label="Remove one ${item.name}" data-cart-action="decrease" data-item="${item.name}">−</button><span>${item.quantity}</span><button type="button" aria-label="Add one ${item.name}" data-cart-action="increase" data-item="${item.name}">+</button></div></div><strong class="cart-row-total">₹${item.price * item.quantity}</strong></article>`
+      ).join("") : `<p class="cart-empty">Your cart is waiting for something lovely.</p>`;
+      const checkout = document.getElementById("cart-checkout");
+      const orderText = [
+        "Hello RICOTTA, I'd like to request this order:",
+        ...entries.map(item => `${item.quantity} × ${item.name} — ₹${item.price * item.quantity}`),
+        `Subtotal: ₹${subtotal}`,
+        "Please confirm availability and order details."
+      ].join("\n");
+      checkout.href = entries.length ? `https://wa.me/919352197529?text=${encodeURIComponent(orderText)}` : "#menu";
+      checkout.setAttribute("aria-disabled", String(!entries.length));
+      checkout.tabIndex = entries.length ? 0 : -1;
+    }
+
+    function openCart() {
+      cartPanel.classList.add("is-open");
+      cartOverlay.classList.add("is-open");
+      cartPanel.setAttribute("aria-hidden", "false");
+      document.getElementById("cart-trigger").setAttribute("aria-expanded", "true");
+      document.body.classList.add("cart-open");
+      document.getElementById("cart-close").focus();
+    }
+
+    function closeCart() {
+      cartPanel.classList.remove("is-open");
+      cartOverlay.classList.remove("is-open");
+      cartPanel.setAttribute("aria-hidden", "true");
+      document.getElementById("cart-trigger").setAttribute("aria-expanded", "false");
+      document.body.classList.remove("cart-open");
+      document.getElementById("cart-trigger").focus();
+    }
+
+    function renderMenu() {
+      controls.innerHTML = categories.map(category =>
+        `<button class="category-tab" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category}</button>`
+      ).join("");
+      const visibleItems = activeCategory === "All" ? menuItems : menuItems.filter(item => item.category === activeCategory);
+      menuGrid.innerHTML = visibleItems.map((item, index) =>
+        `<article class="dish-card"><div class="dish-image"><img src="${foodPhotos[item.photo]}" alt="Illustrative food photograph for ${item.name}" loading="${index > 3 ? "lazy" : "eager"}"><span class="illustrative-label">Illustrative image</span></div><div class="dish-info"><div><h3>${item.name}</h3><p>${item.category}</p></div><span class="dish-price">₹${item.price}</span></div><div class="dish-card-footer"><button class="add-to-cart" type="button" data-add-to-cart="${item.name}" aria-label="Add ${item.name} to cart">Add <span aria-hidden="true">+</span></button></div></article>`
+      ).join("");
+    }
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderMenu();
+    });
+    menuGrid.addEventListener("click", event => {
+      const button = event.target.closest("button[data-add-to-cart]");
+      if (!button) return;
+      const item = menuItems.find(menuItem => menuItem.name === button.dataset.addToCart);
+      if (!item) return;
+      const existing = cart.get(item.name);
+      cart.set(item.name, { ...item, quantity: existing ? existing.quantity + 1 : 1 });
+      renderCart();
+    });
+    cartItems.addEventListener("click", event => {
+      const button = event.target.closest("button[data-cart-action]");
+      if (!button) return;
+      const item = cart.get(button.dataset.item);
+      if (!item) return;
+      if (button.dataset.cartAction === "increase") item.quantity += 1;
+      if (button.dataset.cartAction === "decrease") item.quantity -= 1;
+      if (item.quantity <= 0) cart.delete(item.name);
+      renderCart();
+    });
+    renderMenu();
+    renderCart();
+
+    const pageNames = new Set(["home", "menu", "story", "gallery", "reservations", "qr-menu", "contact"]);
+    function showPage(pageName, updateAddress) {
+      const page = pageNames.has(pageName) ? pageName : "home";
+      document.querySelectorAll(".site-view").forEach(view => {
+        const isActive = view.dataset.pageView === page;
+        view.classList.toggle("is-active", isActive);
+        view.setAttribute("aria-hidden", String(!isActive));
+      });
+      document.body.dataset.activeView = page;
+      document.querySelectorAll(".nav-links > a:not(.nav-cart):not(.button)").forEach(link => {
+        if (link.hash === `#${page}`) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      if (updateAddress && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      navLinks.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+    showPage(location.hash.slice(1), false);
+    document.addEventListener("click", event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !pageNames.has(link.hash.slice(1))) return;
+      event.preventDefault();
+      const targetPage = link.hash.slice(1);
+      showPage(targetPage, true);
+      if (link.classList.contains("nav-cart") && targetPage === document.body.dataset.activeView) openCart();
+    });
+    window.addEventListener("popstate", () => showPage(location.hash.slice(1), false));
+    document.getElementById("cart-trigger").addEventListener("click", openCart);
+    document.getElementById("cart-close").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+    document.getElementById("cart-checkout").addEventListener("click", event => {
+      if (!cart.size) event.preventDefault();
+    });
+    document.addEventListener("keydown", event => {
+      if (!cartPanel.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        closeCart();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = cartPanel.querySelectorAll('a[href]:not([aria-disabled="true"]), button:not(:disabled)');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    const intro = document.getElementById("intro");
+    function completeIntro() {
+      sessionStorage.setItem("ricotta-intro-seen", "true");
+      intro.classList.add("is-open");
+      window.setTimeout(() => intro.classList.add("is-gone"), 700);
+    }
+    if (sessionStorage.getItem("ricotta-intro-seen") === "true") intro.classList.add("is-gone");
+    document.getElementById("enter-site").addEventListener("click", completeIntro);
+    document.getElementById("skip-intro").addEventListener("click", completeIntro);
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    const bookingForm = document.getElementById("booking-form");
+    const formStatus = document.getElementById("form-status");
+    const dateField = document.getElementById("visit-date");
+    const today = new Date();
+    dateField.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const name = document.getElementById("guest-name").value.trim();
+      formStatus.textContent = `Thanks, ${name}. Your request has not been sent and your table is not confirmed. Please call +91 93521 97529 to confirm availability.`;
+      formStatus.classList.add("is-visible");
+    });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
